@@ -20,12 +20,16 @@
                     <div>
                         <strong>{{$matkul->name}}</strong>
                     </div>
-
-                    <form action="{{ route('matakuliah.destroy', $matkul->id) }}" method="post">
-                        @csrf
-                        @method('DELETE')
-                        <button class="bg-red-500 text-white px-2 py-1 rounded">Hapus</button>    
-                    </form>    
+                    <div class="flex gap-3">
+                        <a href="{{ route('matakuliah.edit',$matkul->id) }}" class="bg-yellow-500 text-white px-2 py-1 rounded">
+                            Edit
+                        </a>
+                        <form action="{{ route('matakuliah.destroy', $matkul->id) }}" method="post">
+                            @csrf
+                            @method('DELETE')
+                            <button class="bg-red-500 text-white px-2 py-1 rounded">Hapus</button>    
+                        </form>    
+                    </div>
                 </div>
             @empty
             <p>Tidak ada matakuliah</p>
