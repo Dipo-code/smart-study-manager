@@ -79,26 +79,39 @@ class MataKuliahController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(MataKuliah $mataKuliah)
+    public function edit($id)
     {
-        //
+        $matkul = MataKuliah::findOrFail($id);
+        return view('matakuliah.edit', compact('matkul'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, MataKuliah $mataKuliah)
+    public function update(Request $request, $id)
     {
-        //
+        $matkul = MataKuliah::findOrFail($id);
+
+        $request->validate([
+            'name'=> 'required'
+        ]);
+
+        $matkul->update([
+            'name' => $request->name
+        ]);
+
+        return redirect()->route('matakuliah.index')
+            ->with('Success',"Mastakuliah Berhasil di Update");
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(MataKuliah $mataKuliah)
+    public function destroy($id)
     {
-        $mataKuliah->delete();
+        $matkul = MataKuliah::findOrFail($id);
+        $matkul->delete();
         
-        return redirect()->back();
+        return back()->with('success','Matakuliah berhasil dihapus');
     }
 }
